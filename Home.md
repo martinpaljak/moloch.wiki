@@ -2,8 +2,11 @@
 - `./configure --with-pic`
 
 # Build moloch
-Debian dependencies for yara and maxmminddb
+The core: `./configure --with-nfdump=path/to/nfdump/build`
 
-- `mkdir -p capture/nfdump && touch capture/nfdump/config.h`
-- `autoreconf --verbose --install`
-- `LIBS="-lyara -lbz2" PCAP_LIBS=/usr/lib/x86_64-linux-gnu/libpcap.a ./configure --without-yara --with-nfdump=../nfdump`
+- Trick nfdump headers
+  - `mkdir -p capture/nfdump && touch capture/nfdump/config.h`
+- re-generate autoconf
+  - `autoreconf --verbose --install --force`
+- To work with debian dependencies for yara and maxmminddb
+  - `LIBS="-lyara -lbz2" PCAP_LIBS=/usr/lib/x86_64-linux-gnu/libpcap.a ./configure --without-yara --with-nfdump=../nfdump`
