@@ -1,7 +1,7 @@
-# Build nfdump
+## Build nfdump
 - `./configure --with-pic`
 
-# Build moloch
+## Build moloch
 The core: `./configure --with-nfdump=path/to/nfdump/build`
 
 - Trick nfdump headers
@@ -10,6 +10,11 @@ The core: `./configure --with-nfdump=path/to/nfdump/build`
   - `autoreconf --verbose --install --force`
 - To work with debian dependencies for yara and maxminddb
   - `LIBS="-lyara -lbz2" PCAP_LIBS=/usr/lib/x86_64-linux-gnu/libpcap.a ./configure --without-yara --with-nfdump=../nfdump`
+
+# Use
+`moloch-capture -N <same argument as nfdump -R> -t <sometag>`
+
+From moloch `bpf` is used to filter flows and plugins can be used as usual (WISE)
 
 ## Dockerfile
 ```
