@@ -1,7 +1,7 @@
 # Moloch with nfdump
 Moloch is a great tool to view captured network traffic and moloch-capture with plugins like WISE does a great job adding metadata to captured network sessions.
 
-When it is not technically possible to get a full packet capture or too late to set it up, netflow might be available. The purpose of nfdump patch to moloch is to pipe nfcapd stored netflow sessions through the same pipeline as full pcacp with moloch-capture. Sessions are enriched with tags and information from existing plugin pipelines, for easy viewing with moloch viewer.
+When it is not technically possible to get a full packet capture or too late to set it up, netflow might be available. The purpose of nfdump patch to moloch is to pipe nfcapd stored netflow sessions through the same pipeline as full pcacp with moloch-capture (not unlike processing offline pcap-s). Sessions are enriched with tags and information from existing plugin pipelines, for easy viewing with moloch viewer.
 
 > NB! Only designed to work on amd64 at the moment!
 ## Build nfdump
