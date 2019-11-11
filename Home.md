@@ -20,7 +20,7 @@ The core: `./configure --with-nfdump=path/to/nfdump/build`
 # Use
 `moloch-capture -N <same argument as nfdump -R> -t <sometag>` 
 
-For example: `moloch-capture -R /var/cache/nfdump/2019/11` to read in November netflow
+For example: `moloch-capture -N /var/cache/nfdump/2019/11` to read in November netflow
 
 From moloch `bpf` is used to filter flows and plugins can be used as usual (WISE)
 
