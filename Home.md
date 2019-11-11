@@ -1,3 +1,9 @@
+# Moloch with nfdump
+Moloch is a great tool to view captured network traffic and moloch-capture with plugins like WISE does a great job adding metadata to captured network sessions.
+
+When it is not technically possible to get a full packet capture or too late to set it up, netflow might be available. The purpose of nfdump patch to moloch is to pipe nfcapd stored netflow sessions through the same pipeline as full pcacp with moloch-capture. Sessions are enriched with tags and information from existing plugin pipelines, for easy viewing with moloch viewer.
+
+
 ## Build nfdump
 - `./configure --with-pic`
 
@@ -12,7 +18,9 @@ The core: `./configure --with-nfdump=path/to/nfdump/build`
   - `LIBS="-lyara -lbz2" PCAP_LIBS=/usr/lib/x86_64-linux-gnu/libpcap.a ./configure --without-yara --with-nfdump=../nfdump`
 
 # Use
-`moloch-capture -N <same argument as nfdump -R> -t <sometag>`
+`moloch-capture -N <same argument as nfdump -R> -t <sometag>` 
+
+For example: `moloch-capture -R /var/cache/nfdump/2019/11` to read in November netflow
 
 From moloch `bpf` is used to filter flows and plugins can be used as usual (WISE)
 
