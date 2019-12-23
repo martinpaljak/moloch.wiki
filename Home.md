@@ -24,6 +24,7 @@ For example: `moloch-capture -N /var/cache/nfdump/2019/11` to read in November n
 
 From moloch `bpf` is used to filter flows and plugins can be used as usual (WISE)
 
+To disable the internal flow matching, set `$NFDUMP_NO_MATCH` when running moloch-capture.
 ## Dockerfile
 ```
 FROM debian:buster
